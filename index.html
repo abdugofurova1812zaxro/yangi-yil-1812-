@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tilaklar Sahifasi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Tilaklar Kitobi</h1>
+        <!-- CV Tugmasi: Agar fayl yo'q bo'lsa, xabar chiqaradi -->
+        <a href="#" class="cv-btn" onclick="alert('CV fayli hozircha tayyorlanmoqda, tez orada ulanadi!'); return false;">
+            CV'ni ochish ➡️
+        </a>
+    </header>
+
+    <main>
+        <section class="wish-form">
+            <h2>Tilak qoldiring</h2>
+            <input type="text" id="wishInput" placeholder="Sizning tilakingiz...">
+            <button onclick="addWish()">Tilak qoldirish</button>
+        </section>
+
+        <section class="wishes-list">
+            <h2>Saqlangan tilaklar</h2>
+            <ul id="wishList"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Tilaklar Loyihasi</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
