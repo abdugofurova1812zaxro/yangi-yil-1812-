@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yangi Yil Tilaklari</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #0f202a, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { 
+      color: #ffd700; 
+      margin-bottom: 30px; 
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8); 
+    }
+    .btn {
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      margin: 5px;
+      transition: transform 0.2s;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-uz { background-color: #ffd700; color: black; }
+    .btn-ru { background-color: #ff4d4d; color: white; }
+    .btn-main { 
+      background-color: #4facfe; 
+      color: white; 
+      width: 100%; 
+      max-width: 300px; 
+      margin-top: 20px; 
+    }
+    .btn-save { 
+      background-color: #33cc33; 
+      color: white; 
+      width: 100%; 
+      max-width: 300px; 
+      margin-top: 10px; 
+    }
+    #wish-display {
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      min-height: 40px;
+      font-size: 1.2rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .wishes-list {
+      margin-top: 30px;
+      width: 100%;
+      max-width: 400px;
+      text-align: left;
+    }
+    .wish-item {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border-left: 4px solid #ffd700;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Yangi Yil Bilan! 🎄</h1>
+
+  <div style="margin-bottom: 20px;">
+    <button class="btn btn-uz" onclick="setLang('uz')">Ўзбекча</button>
+    <button class="btn btn-ru" onclick="setLang('ru')">Русский</button>
+  </div>
+
+  <div id="wish-display">Tilak olish uchun pastdagi tugmani bosing</div>
+
+  <button class="btn btn-main" onclick="getRandomWish()">Tilak olish 🎁</button>
+  <button class="btn btn-save" onclick="saveWish()">Saqlash ✅</button>
+
+  <div class="wishes-list" id="saved-wishes">
+    <h3>Saqlangan tilaklar:</h3>
+  </div>
+
+  <script>
+    let currentLang = 'uz';
+    let savedWishes = ;
+
+    const wishes = [
+      { uz: "Yangi Yil sizga omad va baxt olib kelsin!", ru: "Пусть Новый год принесёт вам удачу и счастье!" },
+      { uz: "Barcha orzu-istaklaringiz ro'yobga chiqsin!", ru: "Пусть сбудутся все ваши мечты и желания!" },
+      { uz: "Sog'lik va farovonlik tilayman!", ru: "Желаю здоровья и благополучия!" },
+      { uz: "Yangi yil yangi g'oyalar va muvaffaqiyatlar yili bo'lsin!", ru: "Пусть новый год будет годом новых целей и успехов!" },
+      { uz: "Oilangizga tinchlik va farovonlik!", ru: "Мира и достатка вашей семье!" }
+    ];
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.btn-uz').forEach(b => b.style.backgroundColor = lang === 'uz' ? '#ffd700' : '#333');
+      document.querySelectorAll('.btn-ru').forEach(b => b.style.backgroundColor = lang === 'ru' ? '#ff4d4d' : '#333');
+      
+      const currentText = document.getElementById('wish-display').innerText;
+      if (currentText && currentText !== "Tilak olish uchun pastdagi tugmani bosing") {
+         alert(currentLang === 'uz' ? "Iltimos, 'Tilak olish' tugmasini bosing" : "Пожалуйста, нажмите кнопку 'Получить пожелание'");
+      }
+    }
+
+    function getRandomWish() {
+      const randomIndex = Math.floor(Math.random() * wishes.length);
+      const wish = wishes[randomIndex];
+      const display = document.getElementById('wish-display');
+      display.innerText = wish[currentLang];
+      display.style.color = currentLang === 'uz' ? '#ffd700' : '#ff4d4d';
+    }
+
+    function saveWish() {
+      const display = document.getElementById('wish-display');
+      const text = display.innerText;
+      
+      if (!text || text === "Tilak olish uchun pastdagi tugmani bosing") {
+        alert(currentLang === 'uz' ? "Avval tilak olish kerak!" : "Сначала нужно получить пожелание!");
+        return;
+      }
+
+      const now = new Date();
+      const dateString = now.toLocaleDateString('ru-RU') + ', ' + now.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
+
+      savedWishes.push({ text: text, date: dateString });
+      renderWishes();
+      
+      alert(currentLang === 'uz' ? "Saqlandi!" : "Сохранено!");
+    }
+
+    function renderWishes() {
+      const container = document.getElementById('saved-wishes');
+      const listItems = container.querySelectorAll('.wish-item');
+      listItems.forEach(item => item.remove());
+
+      savedWishes.forEach(w => {
+        const div = document.createElement('div');
+        div.className = 'wish-item';
+        div.innerHTML = `<strong>${w.text}</strong> <span style="font-size:0.8em; color:#aaa; margin-left:10px;">(${w.date})</span>`;
+        container.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
