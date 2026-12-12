@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tilaklar Kitobi - Yangi Yil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Qor tomchilari uchun konteyner -->
+    <div id="snow"></div>
+
+    <!-- Yangi yil archasi (o'ng pastda) -->
+    <div class="christmas-tree">
+        <div class="tree-top"></div>
+        <div class="tree-middle"></div>
+        <div class="tree-bottom"></div>
+        <div class="tree-star">⭐</div>
+    </div>
+
+    <!-- Qorbobo (chap pastda) -->
+    <div class="santa-claus">🎅</div>
+
+    <header>
+        <h1>Tilaklar Kitobi 🎄</h1>
+        <!-- Vaqt ko'rsatgich -->
+        <div id="current-time">--:--</div>
+        
+        <!-- CV tugmasi -->
+        <a href="#" class="cv-btn" onclick="alert('CV fayli hozircha tayyorlanmoqda, tez orada ulanadi!'); return false;">
+            CV'ni ochish ➡️
+        </a>
+    </header>
+
+    <main>
+        <section class="wish-form">
+            <h2>Tilak qoldiring ✨</h2>
+            <input type="text" id="wishInput" placeholder="Bayram tilaklaringizni yozing...">
+            <button onclick="addWish()">Tilak qoldirish</button>
+        </section>
+
+        <section class="wishes-list">
+            <h2>Saqlangan tilaklar</h2>
+            <ul id="wishList"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Tilaklar Loyihasi 🎄</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
