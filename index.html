@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yangi Yil Tilaklari</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #f1c40f;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .language-buttons {
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #f1c40f;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+      margin: 0 5px;
+    }
+
+    button:hover {
+      background-color: #e67e22;
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    #wish-output {
+      margin: 20px 0;
+      font-size: 1.4rem;
+      color: #fff;
+      min-height: 1.5em;
+      line-height: 1.5;
+    }
+
+    #saved-wishes {
+      margin-top: 20px;
+      max-height: 200px;
+      overflow-y: auto;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    #saved-wishes div {
+      margin: 10px;
+      padding: 10px;
+      background: rgba(241, 196, 15, 0.9);
+      color: #333;
+      border-radius: 8px;
+      text-align: center;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      margin: 20px 0;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .game-section {
+      margin-top: 30px;
+      padding: 20px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      margin-right: 10px;
+    }
+
+    .message {
+      margin-top: 10px;
+      font-weight: bold;
+      min-height: 1.2em;
+    }
+
+    .success { color: #2ecc71; }
+    .error { color: #e74c3c; }
+  </style>
+</head>
+<body>
+
+  <h1>Yangi Yil bilan! 🎉</h1>
+
+  <div class="language-buttons">
+    <button id="uz-btn" onclick="setLanguage('uz')">Ўзбекча</button>
+    <button id="ru-btn" onclick="setLanguage('ru')">Русский</button>
+  </div>
+
+  <button onclick="getRandomWish()">Tilak olish 🎁</button>
+  <div id="wish-output"></div>
+
+  <div id="saved-wishes"></div>
+  <button onclick="saveWish()">Saqlash</button>
+
+  <!-- Место для новогодней картинки -->
+  <!-- Замените IMG_5357.png на имя вашего файла -->
+  <img src="IMG_5357.png" alt="Новогодняя картинка">
+
+  <!-- Мини-игра: Угадай число -->
+  <div class="game-section">
+    <h3>🎮 O'yin: Sonni toping</h3>
+    <p>1 dan 10 gacha bo'lgan sonni taxmin qiling:</p>
+    <input type="number" id="guess-input" min="1" max="10" placeholder="1-10 orasida son kiriting">
+    <button onclick="checkGuess()">Tekshirish</button>
+    <div id="game-message" class="message"></div>
+  </div>
+
+  <script>
+    let currentLanguage = 'uz';
+    let savedWishes = ;
+    let secretNumber = Math.floor(Math.random() * 10) + 1;
+
+    const wishes = [
+      {
+        uz: "Yangi Yil sizga omad va baxt olib kelsin!",
+        ru: "Пусть Новый год принесёт вам удачу и счастье!"
+      },
+      {
+        uz: "Barcha orzu-istaklaringiz ro'yobga chiqsin!",
+        ru: "Пусть сбудутся все ваши мечты и желания!"
+      },
+      {
+        uz: "Sog'lik va farovonlik tilayman!",
+        ru: "Желаю здоровья и благополучия!"
+      },
+      {
+        uz: "Yangi yil yangi g'oyalar va muvaffaqiyatlar yili bo'lsin!",
+        ru: "Пусть новый год будет годом новых целей и успехов!"
+      },
+      {
+        uz: "Yangi yil sizga yangi imkoniyatlar ochib bersin!",
+        ru: "Пусть Новый год откроет для вас новые возможности!"
+      }
+    ];
+
+    function setLanguage(lang) {
+      currentLanguage = lang;
+      getRandomWish();
+      
+      // Подсветка активной кнопки
+      document.getElementById('uz-btn').style.backgroundColor = lang === 'uz' ? '#e67e22' : '#f1c40f';
+      document.getElementById('ru-btn').style.backgroundColor = lang === 'ru' ? '#e67e22' : '#f1c40f';
+    }
+
+    function getRandomWish() {
+      const randomIndex = Math.floor(Math.random() * wishes.length);
+      const wish = wishes[randomIndex];
+      const output = document.getElementById('wish-output');
+      
+      output.innerText = wish[currentLanguage];
+      
+      // Лёгкая анимация появления текста
+      output.style.opacity = '0';
+      setTimeout(() => {
+        output.style.transition = 'opacity 0.5s';
+        output.style.opacity = '1';
+      }, 50);
+    }
+
+    function saveWish() {
+      const currentWish = document.getElementById('wish-output').innerText;
+      if (!currentWish) {
+        alert("Avval tilak oling!");
+        return;
+      }
+      savedWishes.push(currentWish);
+      
+      const wishesContainer = document.getElementById('saved-wishes');
+      const newDiv = document.createElement('div');
+      newDiv.innerText = currentWish;
+      wishesContainer.appendChild(newDiv);
+      
+      // Прокрутка вниз
+      wishesContainer.scrollTop = wishesContainer.scrollHeight;
+    }
+
+    function checkGuess() {
+      const input = document.getElementById('guess-input');
+      const message = document.getElementById('game-message');
+      const value = parseInt(input.value);
+
+      if (isNaN(value) || value < 1 || value > 10) {
+        message.innerText = "Iltimos, 1 dan 10 gacha bo'lgan son kiriting!";
+        message.className = 'message error';
+        return;
+      }
+
+      if (value === secretNumber) {
+        message.innerText = "🎉 To'g'ri! Siz yutdingiz!";
+        message.className = 'message success';
+        secretNumber = Math.floor(Math.random() * 10) + 1; // Новое число
+        input.value = '';
+      } else if (value < secretNumber) {
+        message.innerText = "Kattaroq son kiriting.";
+        message.className = 'message error';
+      } else {
+        message.innerText = "Kichikroq son kiriting.";
+        message.className = 'message error';
+      }
+    }
+
+    // Инициализация при загрузке
+    getRandomWish();
+  </script>
+</body>
+</html>
